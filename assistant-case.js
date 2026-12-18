@@ -6,40 +6,6 @@ if (mode === 'sport' || mode === 'studio') {
   document.querySelector('[data-parent]').href = 'sales.html?v=' + mode;
 }
 
-const cover = document.getElementById('assistant-cover');
-const motion = document.getElementById('assistant-motion');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const motionSetting = 'portfolioMotion';
-let paused = false;
-try { paused = sessionStorage.getItem(motionSetting) === 'off'; } catch {}
-let coverVisible = !('IntersectionObserver' in window);
-let animationDelay;
-
-function updateMotion() {
-  clearTimeout(animationDelay);
-  motion.hidden = reducedMotion.matches;
-  motion.textContent = paused ? 'Продолжить анимацию' : 'Пауза анимации';
-  if (reducedMotion.matches || paused || !coverVisible) {
-    cover.classList.remove('is-playing');
-    return;
-  }
-  animationDelay = setTimeout(() => cover.classList.add('is-playing'), 350);
-}
-
-motion.addEventListener('click', () => {
-  paused = !paused;
-  try { sessionStorage.setItem(motionSetting, paused ? 'off' : 'on'); } catch {}
-  updateMotion();
-});
-reducedMotion.addEventListener('change', updateMotion);
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    coverVisible = entry.intersectionRatio >= .2;
-    updateMotion();
-  }, {threshold: .2}).observe(cover);
-}
-updateMotion();
-
 const controls = document.getElementById('assistant-demo-controls');
 const fragments = {
   seams: {
@@ -71,17 +37,6 @@ function renderFragment(value) {
   for (const [name, element] of fields) element.textContent = fragment[name];
 }
 
-const taskPreview = document.querySelector('.assistant-demo-task');
-let demoHighlight;
-controls.addEventListener('change', event => {
-  renderFragment(event.target.value);
-  demoHighlight?.cancel();
-  if (!paused && !reducedMotion.matches) {
-    demoHighlight = taskPreview.animate([
-      {boxShadow: 'inset 0 0 0 3px var(--pop)'},
-      {boxShadow: 'inset 0 0 0 0 transparent'}
-    ], {duration: 650, easing: 'ease-out'});
-  }
-});
+controls.addEventListener('change', event => renderFragment(event.target.value));
 renderFragment(controls.querySelector('input:checked').value);
 controls.hidden = false;

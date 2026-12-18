@@ -6,8 +6,9 @@
   <title>Telegram-ассистент отдела продаж • Дмитрий Кирьянов</title>
   <meta name="description" content="Как Telegram-ассистент Дмитрия Кирьянова разбирает созвоны, ставит задачи, собирает заявки на доработку и присылает сводки команде продаж.">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assistant-case.css?v=6">
-  <script src="assistant-case.js?v=6" defer></script>
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="assistant-case.css?v=9">
+  <script src="assistant-case.js?v=8" defer></script>
 </head>
 <body class="assistant-case">
   <header>
@@ -32,13 +33,11 @@
             <small>Запись встречи</small>
             <div class="assistant-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           </div>
-          <div class="assistant-transfer" aria-hidden="true"></div>
           <div class="assistant-cover-task">
             <small>Задача в системе ↗</small>
             <strong>Проверить швы новой партии</strong>
             <span>Менеджер по закупкам · До пятницы</span>
           </div>
-          <button type="button" id="assistant-motion" aria-controls="assistant-cover" hidden>Пауза анимации</button>
         </figure>
       </div>
       <section class="assistant-results" aria-labelledby="assistant-results-title">
@@ -105,7 +104,7 @@
               <figcaption>Сообщение в Telegram и ответ бота</figcaption>
             </figure>
             <figure class="assistant-shot">
-              <a href="assistant-issue-done-anon.png" aria-label="Увеличить карточку исправленной проблемы"><img src="assistant-issue-done-anon.png" width="980" height="312" loading="lazy" alt="Карточка этой же проблемы с высоким приоритетом и статусом «Готово»"></a>
+              <a href="assistant-issue-done-anon.png?v=2" aria-label="Увеличить карточку исправленной проблемы"><img src="assistant-issue-done-anon.png?v=2" width="980" height="415" loading="lazy" alt="Карточка проблемы со статусом «Готово». Для проверки выберите два периода и сравните суммы заказов и цены"></a>
               <figcaption>Тот же пункт после исправления</figcaption>
             </figure>
             <p>Обезличенные скриншоты. Формулировки сокращены.</p>
@@ -204,7 +203,7 @@
           </div>
           <div class="assistant-daily-preview">
             <figure class="assistant-shot">
-              <a href="assistant-design-notice-anon.png" aria-label="Увеличить скриншот уведомления о сдаче дизайна"><img src="assistant-design-notice-anon.png" width="666" height="168" loading="lazy" alt="Ассистент сообщает, что дизайнер сдал видео менеджеру на проверку"></a>
+              <a href="assistant-design-notice-anon.png?v=2" aria-label="Увеличить скриншот уведомления о сдаче дизайна"><img src="assistant-design-notice-anon.png?v=2" width="666" height="168" loading="lazy" alt="Ассистент сообщает, что дизайнер сдал видео менеджеру на проверку"></a>
               <figcaption>Дизайнер сдал работу на проверку</figcaption>
             </figure>
             <div class="assistant-example"><small>Напоминание исполнителю</small><strong>Три дня без действий</strong><span>Задача · обновить фото на карточке</span></div>
@@ -239,18 +238,31 @@
           </ul>
         </div>
         <div class="wb-scope-next">
+          <div class="wb-scope-progress">
+            <h3>В процессе</h3>
+            <ul class="wb-scope-list">
+              <li class="assistant-cover-loop">
+                <strong>Автоматические A/B-тесты обложек</strong>
+                <p>Задаю товар и цель, например CTR выше 5%. Ассистент анализирует текущие обложки, пишет промпты, генерирует варианты и запускает тест.</p>
+                <p>Если цель не достигнута, он сравнивает результаты, меняет композицию, крупность или текст и запускает новый раунд. Внешний вид и свойства товара сохраняются.</p>
+              </li>
+              <li><strong>SEO-агент для карточек</strong><span>Будет анализировать карточку и показатели запросов в рекламе, предлагать правки и убирать нерелевантные или слабые ключи из описания и характеристик.</span></li>
+            </ul>
+          </div>
           <div class="wb-scope-plans">
             <h3>В планах</h3>
-            <strong>Ассистент внутри рабочего интерфейса</strong>
-            <p>Добавить помощь прямо на экране, где сотрудник работает с системой.</p>
+            <ul class="wb-scope-list">
+              <li><strong>Ассистент внутри рабочего интерфейса</strong><span>Помощь прямо на экране, где сотрудник работает с системой.</span></li>
+              <li><strong>Предупреждения о пополнении запасов</strong><span>По заказам, продажам, остаткам и срокам производства ассистент заранее подскажет, когда дозаказать товар у фабрики или допоставить его на склады WB и Ozon.</span></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <aside class="assistant-tech">
-      <h2>Технологии и интеграции</h2>
-      <ul><li>Telegram Bot API</li><li>Яндекс Телемост</li><li>Yandex SpeechKit</li><li>Система управления продажами</li></ul>
+    <aside class="spec">
+      <div><small>Технологии и интеграции</small><p>Telegram Bot API · Яндекс Телемост · Yandex SpeechKit · Система управления продажами</p></div>
+      <div><small>О проекте</small><p>Первая версия заработала за вечер. Полный цикл от созвона до задач и публикации в Telegram — примерно за две недели.</p></div>
     </aside>
     <a class="assistant-parent" data-parent href="sales.html">Кейс системы управления продажами на WB ↗</a>
   </main>

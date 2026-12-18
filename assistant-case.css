@@ -17,21 +17,11 @@
 .assistant-record { width: 87%; background: #fff; border: 2px solid var(--ink); }
 .assistant-wave { display: flex; align-items: center; gap: 3%; height: 42px; overflow: hidden; }
 .assistant-wave span { flex: 1; height: 35%; background: var(--pop); border-radius: 10px; }
-.assistant-wave span:nth-child(3n) { height: 69%; animation-delay: -.43s; }
-.assistant-wave span:nth-child(3n + 1) { height: 16%; animation-delay: -.21s; }
-.assistant-wave span:nth-child(5n) { animation-delay: -.68s; }
-.assistant-transfer { height: 8px; margin: 11px 14% 0; border-radius: 10px; background: linear-gradient(var(--pop), var(--pop)) left / 100% 100% no-repeat #fff9; }
+.assistant-wave span:nth-child(3n) { height: 69%; }
+.assistant-wave span:nth-child(3n + 1) { height: 16%; }
 .assistant-cover-task { width: 86%; margin: 11px 0 12px auto; background: var(--lime); border: 2px solid var(--ink); box-shadow: 4px 5px 0 var(--ink); }
 .assistant-cover-task strong { font-size: clamp(19px, 2.2vw, 30px); line-height: 1.08; }
 .assistant-cover-task span { font-size: .85rem; }
-#assistant-motion { margin-top: 9px; border: 1px solid; background: var(--bg); color: var(--ink); font-size: .78rem; }
-#assistant-motion:hover { background: var(--ink); color: #fff; }
-.assistant-cover.is-playing .assistant-wave span { animation-name: assistant-wave; animation-duration: .72s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
-.assistant-cover.is-playing .assistant-transfer { animation: assistant-transfer 3.2s ease-in-out infinite; }
-.assistant-cover.is-playing .assistant-cover-task { animation: assistant-receive 3.2s ease-in-out infinite; }
-@keyframes assistant-wave { to { height: 82%; } }
-@keyframes assistant-transfer { 0%, 15% { background-size: 0% 100%; } 65%, 100% { background-size: 100% 100%; } }
-@keyframes assistant-receive { 65% { box-shadow: 4px 5px 0 var(--ink); } 73% { box-shadow: 4px 5px 0 var(--ink), 0 0 0 4px var(--pop); } 90% { box-shadow: 4px 5px 0 var(--ink), 0 0 0 0 transparent; } }
 .assistant-section { padding: clamp(45px, 6vw, 83px) 0 0; }
 .assistant-section > small { color: var(--pop); }
 .assistant-before { grid-template-columns: 1fr 1fr; margin-top: 24px; }
@@ -103,17 +93,16 @@
 .assistant-ad-metrics div { flex: 1 0 max-content; }
 .assistant-ad-metrics dt { font-size: .86rem; }
 .assistant-ad-metrics dd { margin: 0; font-size: clamp(20px, 3vw, 33px); line-height: 1.1; font-weight: 800; letter-spacing: -.045em; }
-.assistant-timeline, .assistant-tech ul { margin: 0; padding: 0; list-style: none; }
+.assistant-timeline { margin: 0; padding: 0; list-style: none; }
 .assistant-timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .assistant-timeline li { padding-top: 12px; border-top: 2px solid var(--pop); }
 .assistant-timeline time, .assistant-timeline b { display: block; margin-bottom: 5px; }
 .assistant-timeline time { color: var(--pop); font-size: clamp(25px, 4vw, 47px); line-height: 1; letter-spacing: -.06em; font-weight: 800; }
 .assistant-case .assistant-capabilities { padding-top: clamp(45px, 6vw, 83px); padding-bottom: 0; }
-.assistant-capabilities .wb-scope-next { grid-template-rows: 1fr; }
-.assistant-tech { margin-top: clamp(30px, 5vw, 62px); }
-.assistant-tech h2 { font-size: clamp(23px, 3vw, 37px); }
-.assistant-tech ul { display: flex; flex-wrap: wrap; gap: 7px; }
-.assistant-tech li { border: 1px solid; border-radius: 100px; padding: 5px 10px; font-size: .86rem; }
+.assistant-capabilities .wb-scope-layout { align-items: start; }
+.assistant-capabilities .wb-scope-next { grid-template-rows: auto auto; }
+.assistant-capabilities .wb-scope-list strong { padding: 0; border: 0; font-size: 1rem; }
+.assistant-cover-loop p { margin-top: 6px; }
 .assistant-parent { margin-top: 24px; }
 @media (max-width: 740px) {
   .assistant-hero, .assistant-scene, .assistant-demo-grid, .assistant-evidence { grid-template-columns: minmax(0, 1fr); }
@@ -123,6 +112,6 @@
   .assistant-before { grid-template-columns: minmax(0, 1fr); }
   .assistant-results dl { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .assistant-cover .assistant-wave span, .assistant-cover .assistant-transfer, .assistant-cover .assistant-cover-task { animation: none !important; }
+@media (min-width: 701px) {
+  .assistant-capabilities .wb-scope-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
 }
