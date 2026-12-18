@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telegram-ассистент отдела продаж • Дмитрий Кирьянов</title>
+  <meta name="description" content="Как Telegram-ассистент Дмитрия Кирьянова разбирает созвоны, ставит задачи, собирает заявки на доработку и присылает сводки команде продаж.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assistant-case.css?v=6">
+  <script src="assistant-case.js?v=6" defer></script>
+</head>
+<body class="assistant-case">
+  <header>
+    <a class="logo" data-home="" href="index.html">✳ d_kiryan</a>
+    <a data-home="#works" href="index.html#works">Кейсы</a>
+    <a data-home="#try" href="index.html#try">Инструменты</a>
+    <a class="btn" href="https://t.me/d_kiryan">Telegram ↗</a>
+  </header>
+  <main class="detail">
+    <a data-home="#works" href="index.html#works">← Все проекты</a>
+    <section class="assistant-intro" aria-labelledby="assistant-title">
+      <small>Отдел продаж Wildberries · Внутренний проект</small>
+      <h1 id="assistant-title">Telegram-<wbr>ассистент</h1>
+      <div class="assistant-hero">
+        <div>
+          <h2>Созвон закончился. Задачи уже в системе.</h2>
+          <p>Я руковожу отделом продаж и разработал ассистента для своей команды. Он организует встречи, разбирает записи и переносит договорённости из Telegram в систему управления продажами.</p>
+          <a class="assistant-jump" href="#assistant-demo">Посмотреть, как бот разбирает созвон ↓</a>
+        </div>
+        <figure class="assistant-cover" id="assistant-cover">
+          <figcaption><small>Планёрка команды · Вымышленный пример</small></figcaption>
+          <div class="assistant-record">
+            <small>Запись встречи</small>
+            <div class="assistant-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="assistant-transfer" aria-hidden="true"></div>
+          <div class="assistant-cover-task">
+            <small>Задача в системе ↗</small>
+            <strong>Проверить швы новой партии</strong>
+            <span>Менеджер по закупкам · До пятницы</span>
+          </div>
+          <button type="button" id="assistant-motion" aria-controls="assistant-cover" hidden>Пауза анимации</button>
+        </figure>
+      </div>
+      <section class="assistant-results" aria-labelledby="assistant-results-title">
+        <h2 id="assistant-results-title">Месяц работы</h2>
+        <p>С 14 ноября по 14 декабря 2026</p>
+        <dl>
+          <div><dt>17</dt><dd>созвонов разобрано. У каждого есть саммари и PDF</dd></div>
+          <div><dt>≈170</dt><dd>строк задач в журнале</dd></div>
+          <div><dt>37</dt><dd>задач заведено в систему. Интеграция появилась в течение месяца</dd></div>
+        </dl>
+        <p class="assistant-results-note">За этот период в архиве собралось 19 видеозаписей и 21 файл субтитров SRT.</p>
+      </section>
+    </section>
+
+    <section class="assistant-section" aria-labelledby="assistant-before">
+      <h2 id="assistant-before">После встречи больше не нужно разбирать запись вручную</h2>
+      <div class="assistant-before">
+        <div><small>Раньше</small><p>Найти запись, вспомнить решения, выписать задачи и договориться, кто за них берётся.</p></div>
+        <div><small>Сейчас</small><p>В чате появляются итоги. В карточке созвона видны решения, открытые вопросы и актуальные статусы задач.</p></div>
+      </div>
+    </section>
+
+    <section class="assistant-section" aria-labelledby="assistant-flow">
+      <small>Один созвон от начала до конца</small>
+      <h2 id="assistant-flow">Кто проверит новую партию?</h2>
+      <ol class="assistant-scenes">
+        <li class="assistant-scene assistant-invite">
+          <div><small>01 · До встречи</small><h3>Приглашение в Telegram</h3><p>Для планёрки нужны закупки и руководитель отдела закупок. Бот находит их Telegram-аккаунты в глоссарии, создаёт ссылку в Телемосте и отмечает участников в общем чате.</p></div>
+          <div class="assistant-invitation">
+            <small>Пример сообщения в Telegram</small>
+            <strong>Планёрка по поставкам</strong>
+            <span>Ссылка на встречу в Телемосте</span>
+            <ul aria-label="Приглашены">
+              <li>Закупки <b>@zakupki</b></li>
+              <li>Руководитель отдела закупок <b>@rukovoditel_zakupok</b></li>
+            </ul>
+            <small>Аккаунты вымышлены</small>
+          </div>
+        </li>
+        <li class="assistant-scene assistant-transcript">
+          <div><small>02 · После встречи</small><h3>Из записи в поручение</h3><p>Бот забирает запись, SpeechKit переводит речь в текст. По глоссарию команды ассистент определяет, кому поручить задачу.</p></div>
+          <div class="assistant-example"><small>Пример расшифровки · 03:12</small><blockquote>«Давайте до пятницы проверим швы новой партии».</blockquote><span><b>Ответственный</b> · менеджер по закупкам</span></div>
+        </li>
+        <li class="assistant-scene assistant-outcome">
+          <div><small>03 · В работе</small><h3>Решения и статусы в карточке встречи</h3><p>Команда получает итоги в чат. В карточке созвона видны задачи и их текущие статусы. Там же доступны расшифровка, поиск по темам и выгрузка итогов в PDF.</p></div>
+          <figure class="assistant-shot">
+            <a href="assistant-tasks-anon.png" aria-label="Увеличить скриншот задач в карточке созвона"><img src="assistant-tasks-anon.png" width="1015" height="287" loading="lazy" alt="В карточке созвона видны задачи со статусами «Выполнено», «В работе» и «Входящие»"></a>
+            <figcaption>Задачи из той же встречи · обезличенный скриншот</figcaption>
+          </figure>
+        </li>
+      </ol>
+    </section>
+
+    <section class="assistant-section" aria-labelledby="assistant-between">
+      <h2 id="assistant-between">Что бот делает между встречами</h2>
+      <div class="assistant-between">
+        <div class="assistant-issue">
+          <h3>Сбой в чате → заявка в системе</h3>
+          <p>При смене дат в «Сравнении карточек» таблица оставляла прежние среднюю и медианную цены. Я написал в Telegram с тегом <b>#проблема</b>. Бот добавил заявку с высоким приоритетом и описал, как проверить, что заказы и цены пересчитываются за выбранный период.</p>
+          <p>Пункт закрыли после исправления. В списке он отмечен как <b>«Готово»</b>.</p>
+          <div class="assistant-evidence">
+            <figure class="assistant-shot">
+              <a href="assistant-issue-chat-anon.png" aria-label="Увеличить сообщение о проблеме и ответ в Telegram"><img src="assistant-issue-chat-anon.png" width="980" height="415" loading="lazy" alt="Сообщение с тегом «проблема» и подтверждение ассистента, что пункт внесён в список"></a>
+              <figcaption>Сообщение в Telegram и ответ бота</figcaption>
+            </figure>
+            <figure class="assistant-shot">
+              <a href="assistant-issue-done-anon.png" aria-label="Увеличить карточку исправленной проблемы"><img src="assistant-issue-done-anon.png" width="980" height="312" loading="lazy" alt="Карточка этой же проблемы с высоким приоритетом и статусом «Готово»"></a>
+              <figcaption>Тот же пункт после исправления</figcaption>
+            </figure>
+            <p>Обезличенные скриншоты. Формулировки сокращены.</p>
+          </div>
+        </div>
+        <div class="assistant-weekly assistant-scene">
+          <div>
+            <small>Каждый понедельник</small>
+            <h3>Итоги недели в Telegram</h3>
+            <p>В первой сводке 11 пунктов о продажах и работе с покупателями. Во второй — изменения сервиса, неполадки, доработки и обновления базы знаний.</p>
+          </div>
+          <figure class="assistant-shot">
+            <a href="assistant-week-anon.png" aria-label="Увеличить скриншот понедельничных сводок в Telegram"><img src="assistant-week-anon.png" width="852" height="502" loading="lazy" alt="Два сообщения ассистента: итоги по продажам и изменения в сервисе"></a>
+            <figcaption>Две сводки в одном чате · цифры вымышлены</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant-demo" class="assistant-section assistant-demo" aria-labelledby="assistant-demo-title">
+      <small>Демо · Вымышленный пример</small>
+      <h2 id="assistant-demo-title">Что бот вынес из созвона?</h2>
+      <p>Выберите фрагмент и сравните, что прозвучало на встрече и что попало в задачу.</p>
+      <div class="assistant-demo-grid">
+        <fieldset id="assistant-demo-controls" hidden>
+          <legend>Фрагмент расшифровки</legend>
+          <label><input type="radio" name="assistant-fragment" value="seams" checked> <span><time>03:12</time> Проверка партии</span></label>
+          <label><input type="radio" name="assistant-fragment" value="price"> <span><time>07:40</time> Цена у фабрики</span></label>
+          <label><input type="radio" name="assistant-fragment" value="shipment"> <span><time>12:25</time> Отгрузка</span></label>
+        </fieldset>
+        <div id="assistant-demo-result" aria-live="polite" aria-atomic="true">
+          <div class="assistant-example">
+            <small>Что сказали</small>
+            <blockquote id="assistant-demo-quote">«Давайте до пятницы проверим швы новой партии».</blockquote>
+          </div>
+          <div class="assistant-example assistant-demo-task">
+            <small>Задача в системе · Входящие</small>
+            <strong id="assistant-demo-task">Проверить швы новой партии</strong>
+            <dl><div><dt>Ответственный</dt><dd id="assistant-demo-owner">Менеджер по закупкам</dd></div><div><dt>Срок</dt><dd id="assistant-demo-due">До пятницы</dd></div></dl>
+            <p id="assistant-demo-reason">По глоссарию менеджер по закупкам отвечает за проверку партии.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="assistant-section assistant-daily" aria-labelledby="assistant-daily-title">
+      <small>Обезличенные скриншоты и примеры на вымышленных данных</small>
+      <h2 id="assistant-daily-title">Что ещё ассистент присылает в Telegram</h2>
+      <div class="assistant-daily-list">
+        <div class="assistant-scene assistant-daily-ad">
+          <div>
+            <h3>Реклама и A/B-тесты</h3>
+            <ul class="assistant-daily-points">
+              <li><b>Отчёт по запросу.</b> Расходы, CTR и ДРР по магазину целиком или по любому артикулу.</li>
+              <li><b>Ход теста.</b> Бот сообщает о запуске, технической остановке с причиной и завершении с результатами. Например, если достигнут лимит или закончился бюджет.</li>
+            </ul>
+          </div>
+          <div class="assistant-daily-preview">
+            <div class="assistant-example">
+              <small>Реклама · Артикул ДЕМО-104</small>
+              <dl class="assistant-ad-metrics">
+                <div><dt>Расход</dt><dd>3 600 ₽</dd></div>
+                <div><dt>CTR</dt><dd>1,8%</dd></div>
+                <div><dt>ДРР</dt><dd>6%</dd></div>
+              </dl>
+            </div>
+            <figure class="assistant-shot">
+              <a href="assistant-test-notice-anon.png" aria-label="Увеличить скриншот итогов A/B-теста"><img src="assistant-test-notice-anon.png" width="860" height="216" loading="lazy" alt="Сообщение о завершении A/B-теста с показами, кликами и CTR двух вариантов"></a>
+              <figcaption>Итоги A/B-теста в Telegram · цифры заменены</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="assistant-scene assistant-daily-buyers">
+          <div>
+            <h3>Отзывы и возвраты</h3>
+            <ul class="assistant-daily-points">
+              <li><b>Сложный отзыв.</b> Если тема чувствительная или нужен ручной ответ, бот зовёт менеджера. После согласования сообщает, кто утвердил ответ.</li>
+              <li><b>Новый возврат.</b> Бот уведомляет о заявке и создаёт в системе задачу для ответственного со сроком рассмотрения.</li>
+            </ul>
+          </div>
+          <div class="assistant-daily-preview">
+            <div class="assistant-example"><small>Сложный отзыв</small><strong>Нужен менеджер → ответ согласован</strong><span>Кто согласовал · менеджер по отзывам</span></div>
+            <figure class="assistant-shot">
+              <a href="assistant-return-notice-anon.png" aria-label="Увеличить скриншот уведомления о возврате"><img src="assistant-return-notice-anon.png" width="860" height="202" loading="lazy" alt="Ассистент сообщает о новой заявке на возврат и оставшемся сроке рассмотрения"></a>
+              <figcaption>Уведомление о возврате в Telegram</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="assistant-scene assistant-daily-team">
+          <div>
+            <h3>Дизайн и задачи команды</h3>
+            <ul class="assistant-daily-points">
+              <li><b>Этапы дизайна.</b> Бот сообщает, когда менеджер создаёт ТЗ, дизайнер берёт его в работу, сдаёт результат или появляются правки.</li>
+              <li><b>Рабочие задачи.</b> Исполнитель получает уведомление о новой задаче и напоминание, если за три дня по ней ничего не сделал. Постановщик узнаёт, когда задача выполнена.</li>
+            </ul>
+          </div>
+          <div class="assistant-daily-preview">
+            <figure class="assistant-shot">
+              <a href="assistant-design-notice-anon.png" aria-label="Увеличить скриншот уведомления о сдаче дизайна"><img src="assistant-design-notice-anon.png" width="666" height="168" loading="lazy" alt="Ассистент сообщает, что дизайнер сдал видео менеджеру на проверку"></a>
+              <figcaption>Дизайнер сдал работу на проверку</figcaption>
+            </figure>
+            <div class="assistant-example"><small>Напоминание исполнителю</small><strong>Три дня без действий</strong><span>Задача · обновить фото на карточке</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="assistant-section assistant-scope" aria-labelledby="assistant-scope-title">
+      <small>Ноябрь 2026</small>
+      <h2 id="assistant-scope-title">От первого PDF до полного цикла</h2>
+      <ol class="assistant-timeline">
+        <li><time datetime="2026-11-16">16.11</time><b>Первая версия за вечер</b><span>Расшифровка, саммари и PDF по шаблону</span></li>
+        <li><time datetime="2026-11-23">23–24.11</time><b>Задачи и база знаний</b><span>Первые поручения, глоссарий и журнал решений</span></li>
+        <li><time datetime="2026-11-27">27.11</time><b>Автоматическая расшифровка</b><span>Подключил Yandex SpeechKit</span></li>
+        <li><time datetime="2026-11-30">30.11</time><b>Полный цикл</b><span>Итоги в разделе «Созвоны», задачи в системе и публикация в Telegram</span></li>
+      </ol>
+    </section>
+
+    <section class="wb-scope assistant-capabilities" aria-labelledby="assistant-capabilities-title">
+      <h2 id="assistant-capabilities-title">Что уже работает и куда развиваемся</h2>
+      <div class="wb-scope-layout">
+        <div class="wb-scope-built">
+          <h3>Уже работает</h3>
+          <ul class="wb-scope-list">
+            <li><strong>Созвоны от ссылки до PDF</strong><span>Приглашения, запись, расшифровка, решения и задачи со статусами.</span></li>
+            <li><strong>Доработки и задачи</strong><span>Заявки из чата, уведомления о новых и выполненных задачах, напоминания через три дня без действий.</span></li>
+            <li><strong>Реклама и A/B-тесты</strong><span>Отчёты с расходами, CTR и ДРР по магазину или артикулу. Уведомления о запуске, остановке и результатах тестов.</span></li>
+            <li><strong>Отзывы и возвраты</strong><span>Сложные отзывы передаются человеку, согласующий виден в чате. По новой заявке на возврат создаётся задача со сроком.</span></li>
+            <li><strong>Дизайн</strong><span>Уведомления о создании ТЗ, взятии в работу, сдаче и правках.</span></li>
+            <li><strong>Сводки по понедельникам</strong><span>Результаты продаж и изменения в рабочем сервисе.</span></li>
+          </ul>
+        </div>
+        <div class="wb-scope-next">
+          <div class="wb-scope-plans">
+            <h3>В планах</h3>
+            <strong>Ассистент внутри рабочего интерфейса</strong>
+            <p>Добавить помощь прямо на экране, где сотрудник работает с системой.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="assistant-tech">
+      <h2>Технологии и интеграции</h2>
+      <ul><li>Telegram Bot API</li><li>Яндекс Телемост</li><li>Yandex SpeechKit</li><li>Система управления продажами</li></ul>
+    </aside>
+    <a class="assistant-parent" data-parent href="sales.html">Кейс системы управления продажами на WB ↗</a>
+  </main>
+  <footer>
+    <small>Дмитрий Кирьянов / Екатеринбург</small>
+    <h2>Обсудим проект?</h2>
+    <p>Расскажите, какую работу вашей команды можно упростить в Telegram.</p>
+    <a class="btn" href="https://t.me/d_kiryan">Написать в Telegram ↗</a>
+  </footer>
+</body>
+</html>
+
