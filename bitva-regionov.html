@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Битва регионов • Дмитрий Кирьянов</title>
+  <meta name="description" content="Как я запустил браузерный квиз с онлайн-дуэлями, рейтингами и хранением данных в России.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="project-case.css">
+  <link rel="stylesheet" href="region-case.css">
+  <script src="project-case.js" defer></script>
+  <script src="region-duel.js" defer></script>
+</head>
+<body class="project-case region-case">
+  <header>
+    <a class="logo" data-home="" href="index.html">✳ d_kiryan</a>
+    <a data-home="#works" href="index.html#works">Кейсы</a>
+    <a data-home="#try" href="index.html#try">Инструменты</a>
+    <a class="btn" href="https://t.me/d_kiryan">Telegram ↗</a>
+  </header>
+  <main class="detail">
+    <a data-home="#works" href="index.html#works">← Все проекты</a>
+    <section class="project-intro" aria-labelledby="project-title">
+      <small>Личный проект · Браузерная игра</small>
+      <h1 id="project-title">Битва регионов</h1>
+      <div class="project-hero">
+        <div>
+          <h2>Пять вопросов за свой регион</h2>
+          <p>Браузерный квиз, в котором соперники отвечают на вопросы на скорость. Матч влияет на личный рейтинг, а дуэль между игроками из разных регионов может пойти и в зачёт региона.</p>
+          <a class="btn" href="https://bitvaregionov.ru/">Сыграть на сайте ↗</a>
+        </div>
+        <img class="region-cover" src="region-cover.png" width="1200" height="630" alt="Битва регионов. Какой регион России самый умный? Пять вопросов против соперника из другого региона.">
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="region-task">
+      <h2 id="region-task">От правил игры до запуска</h2>
+      <div class="region-metrics">
+        <div><strong>35–40 ч</strong><span>активной работы в чате</span></div>
+        <div><strong>20–24.12</strong><span>разработка и запуск в декабре 2026</span></div>
+        <div><strong>Россия</strong><span>хранение данных в ЦОД Яндекс Облака</span></div>
+      </div>
+      <div class="project-before region-purpose">
+        <div><h3>Что хотел проверить</h3><p>Смогу ли я пройти весь путь публичного продукта: придумать механику и формулы, собрать сайт и сервер, подключить вход, развернуть игру и подготовить её к запуску.</p></div>
+        <div><h3>Что вошло в запуск</h3><p>Разместил данные в российском ЦОД Яндекс Облака, подключил вход через Яндекс и VK ID. Опубликовал условия использования и политику конфиденциальности, отправил уведомление об обработке персональных данных в Роскомнадзор.</p></div>
+      </div>
+    </section>
+
+    <section class="project-section" aria-labelledby="region-flow">
+      <h2 id="region-flow">Как устроена игра</h2>
+      <ol class="project-scenes">
+        <li class="project-scene">
+          <div><h3>Выбрать, за кого играешь</h3><p>Чтобы начать, достаточно ника и региона. Можно найти случайного соперника, пригласить друга по ссылке или пройти отдельную тренировку с вопросами про свой регион.</p><p>Если сейчас нет соперника онлайн, игра может подобрать запись предыдущей партии или тренировочного соперника. Тип соперника виден в итогах.</p></div>
+          <figure class="region-shot region-home-shot">
+            <img src="region-home.jpg" width="510" height="649" alt="Главная игры с режимами «Сыграть с незнакомцем», «Сыграть с другом» и тренировкой" loading="lazy">
+            <figcaption>Главная игры · тестовый профиль</figcaption>
+          </figure>
+        </li>
+        <li class="project-scene">
+          <div><h3>Ответить быстрее соперника</h3><p>В дуэли пять вопросов. Правильный ответ даёт 100 очков и до 50 за скорость. За неверный ответ очков нет. Побеждает тот, кто набрал больше за весь матч.</p><a class="project-link" href="#demo">Сыграть мини-дуэль ↓</a></div>
+          <figure class="region-shot region-match-shot">
+            <img src="region-duel.jpg" width="512" height="568" alt="Экран дуэли с вопросом, вариантами ответа, таймером и счётом двух регионов" loading="lazy">
+            <figcaption>Дуэль в игре · разминочный матч</figcaption>
+          </figure>
+        </li>
+        <li class="project-scene">
+          <div><h3>Увидеть вклад в рейтинг</h3><p>Личный рейтинг и рейтинг региона считаются отдельно по системе Эло. В таблице видны сыгранные матчи и доля побед. У своего региона можно также посмотреть результаты встреч с каждым соперником за 30 дней.</p></div>
+          <figure class="region-shot region-rating-shot">
+            <img src="region-rating.jpg" width="512" height="502" alt="Таблица регионов с числом игр, долей побед, рейтингом и отметками о калибровке" loading="lazy">
+            <figcaption>Рейтинг регионов. Место появляется после 30 зачётных матчей.</figcaption>
+          </figure>
+        </li>
+      </ol>
+    </section>
+
+    <section class="project-section project-demo" id="demo" aria-labelledby="region-demo">
+      <small>Мини-дуэль в портфолио</small>
+      <h2 id="region-demo">Сыграйте пять вопросов</h2>
+      <div class="duel-intro">
+        <p>На каждый вопрос 15 секунд. Верный ответ стоит 100 очков плюс до 50 за скорость. Вы играете с виртуальным соперником. Итог виден здесь.</p>
+        <button class="btn" type="button" data-duel-start hidden>Начать дуэль</button>
+        <noscript><p>Для мини-дуэли нужен JavaScript. <a class="project-link" href="https://bitvaregionov.ru/">Открыть игру ↗</a></p></noscript>
+      </div>
+      <div class="duel-arena" hidden>
+        <div class="duel-scoreboard">
+          <div><span>Вы</span><strong class="duel-player-score">0</strong></div>
+          <span class="duel-question-number"></span>
+          <div><span>Соперник</span><strong class="duel-rival-score">0</strong></div>
+        </div>
+        <div class="duel-timer">
+          <progress class="duel-clock" max="15" value="15" aria-label="Оставшееся время"></progress>
+          <span class="duel-clock-text" aria-hidden="true">15 с</span>
+        </div>
+        <h3 class="duel-question" tabindex="-1"></h3>
+        <div class="duel-choices">
+          <button class="duel-choice" type="button"></button>
+          <button class="duel-choice" type="button"></button>
+          <button class="duel-choice" type="button"></button>
+          <button class="duel-choice" type="button"></button>
+        </div>
+        <p class="duel-feedback" role="status"></p>
+        <button class="btn" type="button" data-duel-next hidden>Следующий вопрос</button>
+      </div>
+      <div class="duel-finish" hidden>
+        <h3 class="duel-result-title" tabindex="-1"></h3>
+        <p class="duel-result-details"></p>
+        <button class="btn" type="button" data-duel-replay>Сыграть ещё раз</button>
+        <details>
+          <summary>Посмотреть ответы</summary>
+          <ol class="duel-review"></ol>
+        </details>
+      </div>
+    </section>
+
+    <section class="wb-scope project-scope" aria-labelledby="region-scope">
+      <h2 id="region-scope">Что уже работает и куда развиваемся</h2>
+      <div class="wb-scope-layout">
+        <div class="wb-scope-built"><h3>Уже работает</h3><p>Игра опубликована. Доступны дуэли и тренировка, личный и региональный рейтинги, гостевой старт по нику и вход через Яндекс и VK ID.</p></div>
+        <div class="wb-scope-next">
+          <div class="wb-scope-progress"><h3>Следующий этап</h3><p>Публикации о запуске и привлечение первых игроков.</p></div>
+          <div class="wb-scope-plans"><h3>Цель на первый месяц</h3><strong>10 000 активных уникальных игроков</strong><p>Фактические результаты добавлю после продвижения.</p></div>
+        </div>
+      </div>
+    </section>
+    <aside class="spec">
+      <div><small>Технологии и интеграции</small><p>HTML · CSS · JavaScript · Node.js · WebSocket · Caddy · Яндекс Облако · Яндекс ID · VK ID</p></div>
+      <div><small>Моя роль</small><p>Игровая механика, интерфейс, сервер, рейтинги, авторизация и запуск.</p></div>
+    </aside>
+    <a class="project-link" href="https://bitvaregionov.ru/">Открыть «Битву регионов» ↗</a>
+  </main>
+  <footer>
+    <small>Дмитрий Кирьянов / Екатеринбург</small>
+    <h2>Обсудим проект?</h2>
+    <p>Расскажите, какую задачу хотите решить.</p>
+    <a class="btn" href="https://t.me/d_kiryan">Написать в Telegram ↗</a>
+  </footer>
+</body>
+</html>
