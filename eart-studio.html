@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eart Studio • Дмитрий Кирьянов</title>
+  <meta name="description" content="Учёт картин и напоминания о выдаче">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="project-case.css">
+  <script src="project-case.js" defer></script>
+</head>
+<body class="project-case peach">
+  <header>
+    <a class="logo" data-home="" href="index.html">✳ d_kiryan</a>
+    <a data-home="#works" href="index.html#works">Кейсы</a>
+    <a data-home="#try" href="index.html#try">Инструменты</a>
+    <a class="btn" href="https://t.me/d_kiryan">Telegram ↗</a>
+  </header>
+  <main class="detail">
+    <a data-home="#works" href="index.html#works">← Все проекты</a>
+    <section class="project-intro" aria-labelledby="project-title">
+      <small>Telegram · Автоматизация студии</small>
+      <h1 id="project-title">Eart Studio</h1>
+      <div class="project-hero">
+        <div><h2>Учёт картин и напоминания о выдаче</h2><p>Разработал бота для художественной студии. Он считает, сколько хранится работа ученика, напоминает команде о сроке и ведёт историю выдачи.</p><a class="project-link" href="#demo">Посмотреть пример ↓</a></div>
+        <div class="project-cover">
+          <small>Хранение работ · вымышленный пример</small>
+          <strong>Акварель «Окно»</strong>
+          <ul><li>Срок хранения · 3 месяца</li><li>Напоминания · за 7 и за 2 дня</li><li>Статус · хранится</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="project-section" aria-labelledby="project-task">
+      <h2 id="project-task">Что изменилось</h2>
+      <div class="project-before"><div><small>Исходная задача</small><p>Работы остаются в студии после занятий. Сотрудникам нужно помнить, чья картина лежит и когда пора напомнить о ней.</p></div><div><small>Решение</small><p>Педагог регистрирует работу в Telegram. Бот считает дедлайн, уведомляет команду и хранит статус до выдачи.</p></div></div>
+    </section>
+    <section class="project-section" aria-labelledby="project-flow">
+      <h2 id="project-flow">От занятия до выдачи картины</h2>
+      <ol class="project-scenes">
+        <li class="project-scene">
+          <div><small>01</small><h3>Зарегистрировать работу</h3><p>Педагог проходит короткий диалог в Telegram и добавляет сведения о картине. По дате сдачи бот рассчитывает срок хранения. По умолчанию — три месяца.</p></div>
+          <div class="project-preview"><small>Карточка работы</small><strong>«Окно» · Акварель</strong><span>Работа принята на хранение.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>02</small><h3>Разослать напоминания</h3><p>За семь и за два дня до даты бот пишет в группу. Администратор получает личное сообщение с кнопками и может отложить следующее уведомление.</p></div>
+          <div class="project-preview"><small>Уведомление</small><strong>До окончания хранения 2 дня</strong><span>Администратор выбирает действие.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>03</small><h3>Закрыть выдачу</h3><p>Администратор отмечает работу выданной, и напоминания прекращаются. Записи остаются в журнале, который можно выгрузить в CSV.</p></div>
+          <div class="project-preview"><small>Админ-панель</small><strong>Выдана</strong><span>Выгрузка доступна по статусам.</span></div>
+        </li>
+      </ol>
+
+    </section>
+    <section class="project-section project-demo" id="demo" aria-labelledby="project-demo-title">
+      <small>Демо · вымышленные данные</small>
+      <h2 id="project-demo-title">Проверьте, что увидит администратор</h2>
+      <p>Выберите этап хранения. Пример показывает, когда бот напоминает и когда перестаёт.</p>
+      <div class="project-demo-layout">
+        <fieldset class="project-demo-controls" hidden>
+          <legend>Выберите вариант</legend>
+          <label><input type="radio" name="project-scenario" value="0" checked> 7 дней до срока</label>
+          <label><input type="radio" name="project-scenario" value="1"> 2 дня до срока</label>
+          <label><input type="radio" name="project-scenario" value="2"> После выдачи</label>
+        </fieldset>
+        <div class="project-preview project-demo-result" aria-live="polite" aria-atomic="true"><strong>Первое напоминание</strong><span>Группа получает сообщение. У администратора есть кнопки «Выдана» и «Напомнить позже».</span></div>
+      </div>
+      <template><strong>Первое напоминание</strong><span>Группа получает сообщение. У администратора есть кнопки «Выдана» и «Напомнить позже».</span></template>
+      <template><strong>Финальное напоминание</strong><span>Работа ещё хранится. Бот сообщает, что срок скоро закончится.</span></template>
+      <template><strong>Выдана</strong><span>Картина остаётся в журнале, а напоминания по ней прекращаются.</span></template>
+    </section>
+    <section class="wb-scope project-scope" aria-labelledby="project-scope-title">
+      <h2 id="project-scope-title">Что реализовано</h2>
+      <div class="wb-scope-layout project-scope-single">
+        <div class="wb-scope-built"><h3>Что готово</h3><p>Регистрация работ, настраиваемые сроки, два напоминания, отсрочки, отметка выдачи, фильтры и CSV.</p></div>
+
+      </div>
+    </section>
+    <aside class="spec">
+      <div><small>Технологии и интеграции</small><p>Python · aiogram 3 · SQLAlchemy · SQLite · APScheduler · Docker</p></div>
+      <div><small>О проекте</small><p>Срок хранения и интервалы настраиваются в панели администратора.</p></div>
+    </aside>
+    <a class="project-link" href="guchlexmarket.html">GuchlexMarket ↗</a>
+  </main>
+  <footer>
+    <small>Дмитрий Кирьянов / Екатеринбург</small>
+    <h2>Обсудим проект?</h2>
+    <p>Расскажите, какую задачу хотите решить.</p>
+    <a class="btn" href="https://t.me/d_kiryan">Написать в Telegram ↗</a>
+  </footer>
+</body>
+</html>

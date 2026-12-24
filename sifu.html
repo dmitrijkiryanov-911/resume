@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sifu Bot • Дмитрий Кирьянов</title>
+  <meta name="description" content="Telegram-бот, который напоминал о тренировке, вёл занятие и сохранял прогресс">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="project-case.css">
+  <script src="project-case.js" defer></script>
+</head>
+<body class="project-case lime">
+  <header>
+    <a class="logo" data-home="" href="index.html">✳ d_kiryan</a>
+    <a data-home="#works" href="index.html#works">Кейсы</a>
+    <a data-home="#try" href="index.html#try">Инструменты</a>
+    <a class="btn" href="https://t.me/d_kiryan">Telegram ↗</a>
+  </header>
+  <main class="detail">
+    <a data-home="#works" href="index.html#works">← Все проекты</a>
+    <section class="project-intro" aria-labelledby="project-title">
+      <small>Telegram · Архивный проект</small>
+      <h1 id="project-title">Sifu Bot</h1>
+      <div class="project-hero">
+        <div><h2>Тренер в Telegram, который вёл занятие шаг за шагом</h2><p>Я сделал бота, который составлял программу по цели, напоминал о назначенной тренировке и проводил её в чате. Для каждого упражнения он показывал рабочий вес и присылал GIF с техникой.</p><a class="project-link" href="#demo">Посмотреть тренировку ↓</a></div>
+        <div class="project-cover">
+          <small>Тренировка в Telegram · вымышленный пример</small>
+          <strong>Упражнение 2 · Тяга гантели</strong>
+          <ul><li>Рабочий вес в плане · 12 кг</li><li>GIF · Как выполнить упражнение</li><li>После подхода · Записать результат</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="project-section" aria-labelledby="project-task">
+      <h2 id="project-task">Что изменилось</h2>
+      <div class="project-before"><div><small>Исходная задача</small><p>На тренировке приходится сверяться с планом, искать технику упражнений и отдельно записывать подходы, чтобы потом оценить прогресс.</p></div><div><small>Решение</small><p>От напоминания до последнего упражнения всё было в одном чате. Записанные результаты учитывались при подготовке следующего плана.</p></div></div>
+    </section>
+    <section class="project-section" aria-labelledby="project-flow">
+      <h2 id="project-flow">От цели до следующей тренировки</h2>
+      <ol class="project-scenes">
+        <li class="project-scene">
+          <div><small>01</small><h3>Составить план и напомнить</h3><p>Бот уточнял цель, составлял программу и присылал напоминание, когда подходило время назначенной тренировки.</p></div>
+          <div class="project-preview"><small>Пример напоминания</small><strong>Сегодня тренировка</strong><span>Назначенное занятие можно открыть в Telegram.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>02</small><h3>Провести занятие</h3><p>Бот показывал упражнения по очереди, указывал, какой вес стоит в текущем плане, и присылал GIF с техникой. Результат можно было записать по ходу занятия.</p></div>
+          <div class="project-preview"><small>Карточка упражнения</small><strong>Тяга гантели · 12 кг</strong><span>GIF с техникой и запись выполненного подхода.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>03</small><h3>Обновить следующий план</h3><p>Бот сравнивал результаты по упражнениям. Рост или спад учитывал при составлении следующей программы.</p></div>
+          <div class="project-preview"><small>История упражнения</small><strong>8 → 10 повторений</strong><span>Результат сохранён для сравнения со следующим занятием.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>04</small><h3>Отследить изменения тела</h3><p>В отдельной истории хранились замеры тела и фотографии по датам. Можно было вернуться к предыдущим записям и сравнить фото до и после.</p></div>
+          <div class="project-preview"><small>История замеров</small><strong>Замеры и фото по датам</strong><span>Фото и замеры сохранялись отдельно от журнала упражнений.</span></div>
+        </li>
+      </ol>
+
+    </section>
+    <section class="project-section project-demo" id="demo" aria-labelledby="project-demo-title">
+      <small>Демо · вымышленные данные</small>
+      <h2 id="project-demo-title">Как выглядело занятие в чате</h2>
+      <p>Выберите этап, чтобы увидеть, что присылал бот и что оставалось в истории.</p>
+      <div class="project-demo-layout">
+        <fieldset class="project-demo-controls" hidden>
+          <legend>Этап занятия</legend>
+          <label><input type="radio" name="project-scenario" value="0" checked> Напоминание</label>
+          <label><input type="radio" name="project-scenario" value="1"> Упражнение</label>
+          <label><input type="radio" name="project-scenario" value="2"> Запись результата</label>
+        </fieldset>
+        <div class="project-preview project-demo-result" aria-live="polite" aria-atomic="true"><strong>Сегодня тренировка</strong><span>Бот напоминает о занятии по расписанию.</span></div>
+      </div>
+      <template><strong>Сегодня тренировка</strong><span>Бот напоминает о занятии по расписанию.</span></template>
+      <template><strong>Тяга гантели · 12 кг</strong><span>Пример назначенного веса. В рабочем боте под карточкой приходил GIF с техникой.</span></template>
+      <template><strong>Результат сохранён</strong><span>10 повторений против 8 на предыдущей тренировке. Бот учитывал динамику при обновлении плана.</span></template>
+    </section>
+    <section class="wb-scope project-scope" aria-labelledby="project-scope-title">
+      <h2 id="project-scope-title">Что реализовано</h2>
+      <div class="wb-scope-layout project-scope-single">
+        <div class="wb-scope-built"><h3>Архивная версия</h3><p>Программа по цели, напоминания, ведение занятия с весами и GIF, история упражнений и обновление плана. Отдельно хранились замеры тела и фотографии.</p></div>
+
+      </div>
+    </section>
+    <aside class="spec">
+      <div><small>Технологии и интеграции</small><p>Telegram-бот · Python</p></div>
+      <div><small>О проекте</small><p>Архивный проект. Бот отключён. Сценарий тренировки на странице восстановлен по описанию.</p></div>
+    </aside>
+    <a class="project-link" href="eart-studio.html">Eart Studio ↗</a>
+  </main>
+  <footer>
+    <small>Дмитрий Кирьянов / Екатеринбург</small>
+    <h2>Обсудим проект?</h2>
+    <p>Расскажите, какую задачу хотите решить.</p>
+    <a class="btn" href="https://t.me/d_kiryan">Написать в Telegram ↗</a>
+  </footer>
+</body>
+</html>

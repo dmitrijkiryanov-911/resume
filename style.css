@@ -191,9 +191,9 @@ body:not(.paused) .cost.cost-visible .cost-total strong span{
   .wb-scope h2{margin-bottom:20px}
 }
 
-#works .c10 .art {
+#works .c11 .art {
   height: auto;
   aspect-ratio: 1200 / 630;
   background: #f5efdb;
 }
-#works .c10 .art img { object-fit: contain; }
+#works .c11 .art img { object-fit: contain; }

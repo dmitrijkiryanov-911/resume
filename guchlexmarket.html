@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GuchlexMarket • Дмитрий Кирьянов</title>
+  <meta name="description" content="От фотографий пряжи до готового поста в Telegram">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="project-case.css">
+  <script src="project-case.js" defer></script>
+</head>
+<body class="project-case pink">
+  <header>
+    <a class="logo" data-home="" href="index.html">✳ d_kiryan</a>
+    <a data-home="#works" href="index.html#works">Кейсы</a>
+    <a data-home="#try" href="index.html#try">Инструменты</a>
+    <a class="btn" href="https://t.me/d_kiryan">Telegram ↗</a>
+  </header>
+  <main class="detail">
+    <a data-home="#works" href="index.html#works">← Все проекты</a>
+    <section class="project-intro" aria-labelledby="project-title">
+      <small>Telegram и сайт · Маркетплейс</small>
+      <h1 id="project-title">GuchlexMarket</h1>
+      <div class="project-hero">
+        <div><h2>От фотографий пряжи до готового поста в Telegram</h2><p>Для сообщества рукодельниц сделал бота подачи объявлений. Он собирает описание, фотографии и контакты, показывает объявление продавцу и передаёт его модератору уже в готовом виде.</p><a class="project-link" href="#demo">Посмотреть пример ↓</a></div>
+        <div class="project-cover">
+          <small>Объявление · вымышленный пример</small>
+          <strong>Хлопковая пряжа · 4 мотка</strong>
+          <ul><li>Альбом прикреплён</li><li>Предпросмотр готов</li><li>Статус · на модерации</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="project-section" aria-labelledby="project-task">
+      <h2 id="project-task">Что изменилось</h2>
+      <div class="project-before"><div><small>Исходная задача</small><p>Описание, снимки и контакты приходят отдельными сообщениями. Администратору приходится собирать из них пост и уточнять недостающие детали.</p></div><div><small>Решение</small><p>Бот ведёт продавца по шагам. Модератор проверяет готовое объявление, а после одобрения бот сам публикует его в канале.</p></div></div>
+    </section>
+    <section class="project-section" aria-labelledby="project-flow">
+      <h2 id="project-flow">Как объявление попадает в канал</h2>
+      <ol class="project-scenes">
+        <li class="project-scene">
+          <div><small>01</small><h3>Собрать объявление</h3><p>Продавец вводит описание, прикрепляет до десяти фотографий и добавляет контакты. Бот собирает альбом в один пост и показывает предпросмотр.</p></div>
+          <div class="project-preview"><small>Предпросмотр</small><strong>Хлопковая пряжа · 4 мотка</strong><span>Текст, фотографии и контакт собраны.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>02</small><h3>Проверить и опубликовать</h3><p>Модератор может одобрить пост или вернуть его с причиной. При правке сохраняются фото и данные объявления, повторная оплата не нужна.</p></div>
+          <div class="project-preview"><small>Причина возврата</small><strong>Уточните вес одного мотка</strong><span>После правки объявление возвращается в очередь.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>03</small><h3>Узнать, что получилось</h3><p>Первое размещение бесплатное. Далее доступны разовая публикация и пакет. Через семь дней после публикации бот спрашивает продавца о результате.</p></div>
+          <div class="project-preview"><small>Спустя неделю</small><strong>Удалось ли продать материалы?</strong><span>Ответы помогают оценивать работу площадки.</span></div>
+        </li>
+      </ol>
+      <figure class="project-shot"><a href="market.jpg"><img src="market.jpg" width="1320" height="840" alt="Главная страница Guchlex Market" loading="lazy"></a><figcaption><strong>Главная страница Guchlex Market</strong><br>Сайт знакомит с правилами и ведёт продавца к подаче объявления. Справочный центр содержит инструкции и шаблоны.</figcaption></figure>
+    </section>
+    <section class="project-section project-demo" id="demo" aria-labelledby="project-demo-title">
+      <small>Демо · вымышленные данные</small>
+      <h2 id="project-demo-title">Посмотрите объявление глазами модератора</h2>
+      <p>Выберите решение по готовому посту. Действия работают только с примером на этой странице.</p>
+      <div class="project-demo-layout">
+        <fieldset class="project-demo-controls" hidden>
+          <legend>Выберите вариант</legend>
+          <label><input type="radio" name="project-scenario" value="0" checked> Предпросмотр</label>
+          <label><input type="radio" name="project-scenario" value="1"> На правку</label>
+          <label><input type="radio" name="project-scenario" value="2"> Одобрить</label>
+        </fieldset>
+        <div class="project-preview project-demo-result" aria-live="polite" aria-atomic="true"><strong>Хлопковая пряжа · 4 мотка</strong><span>Описание, альбом и контакт собраны в пост. Объявление ждёт модерации.</span></div>
+      </div>
+      <template><strong>Хлопковая пряжа · 4 мотка</strong><span>Описание, альбом и контакт собраны в пост. Объявление ждёт модерации.</span></template>
+      <template><strong>Нужно уточнить вес мотка</strong><span>Продавец получает причину. Фото, описание и оплаченная публикация остаются у объявления.</span></template>
+      <template><strong>Объявление опубликовано</strong><span>Готовый пост появляется в канале. Продавец получает уведомление.</span></template>
+    </section>
+    <section class="wb-scope project-scope" aria-labelledby="project-scope-title">
+      <h2 id="project-scope-title">Что реализовано</h2>
+      <div class="wb-scope-layout project-scope-single">
+        <div class="wb-scope-built"><h3>Что готово</h3><p>Мастер объявления, альбомы, модерация, публикация, оплата и опрос после размещения.</p></div>
+
+      </div>
+    </section>
+    <aside class="spec">
+      <div><small>Технологии и интеграции</small><p>Python · aiogram 3 · SQLAlchemy · SQLite · aiohttp · Telegram Bot API</p></div>
+      <div><small>О проекте</small><p>Бот отвечает за подачу и публикацию. Сайт и справочный центр подсказывают правила и помогают подготовить объявление.</p></div>
+    </aside>
+    <a class="project-link" href="case.html?id=7">Сайт и справочный центр ↗</a>
+  </main>
+  <footer>
+    <small>Дмитрий Кирьянов / Екатеринбург</small>
+    <h2>Обсудим проект?</h2>
+    <p>Расскажите, какую задачу хотите решить.</p>
+    <a class="btn" href="https://t.me/d_kiryan">Написать в Telegram ↗</a>
+  </footer>
+</body>
+</html>

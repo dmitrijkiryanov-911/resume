@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Автоматизация опросов • Дмитрий Кирьянов</title>
+  <meta name="description" content="Одна панель для нескольких аккаунтов">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="project-case.css">
+  <script src="project-case.js" defer></script>
+</head>
+<body class="project-case blue">
+  <header>
+    <a class="logo" data-home="" href="index.html">✳ d_kiryan</a>
+    <a data-home="#works" href="index.html#works">Кейсы</a>
+    <a data-home="#try" href="index.html#try">Инструменты</a>
+    <a class="btn" href="https://t.me/d_kiryan">Telegram ↗</a>
+  </header>
+  <main class="detail">
+    <a data-home="#works" href="index.html#works">← Все проекты</a>
+    <section class="project-intro" aria-labelledby="project-title">
+      <small>Telegram · Автоматизация</small>
+      <h1 id="project-title">Автоматизация опросов</h1>
+      <div class="project-hero">
+        <div><h2>Одна панель для нескольких аккаунтов</h2><p>Разработал сервис для автоматической обработки опросов и визуальных тестов. У каждого подключённого аккаунта свой обработчик, а состояние аккаунтов, баланс и события видны в общей Telegram-панели.</p><a class="project-link" href="#demo">Посмотреть пример ↓</a></div>
+        <div class="project-cover">
+          <small>Панель управления · условный пример</small>
+          <strong>Два аккаунта, одна очередь событий</strong>
+          <ul><li>Аккаунт A · работает</li><li>Аккаунт B · на паузе</li><li>Новый тип задания · на разборе</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="project-section" aria-labelledby="project-task">
+      <h2 id="project-task">Что изменилось</h2>
+      <div class="project-before"><div><small>Исходная задача</small><p>Новые задания и результаты приходится отслеживать по аккаунтам отдельно, а о незнакомом формате можно узнать только при ручной проверке.</p></div><div><small>Решение</small><p>Обработчики забирают доступные задания, а общая панель показывает, где всё прошло штатно и где нужен разбор.</p></div></div>
+    </section>
+    <section class="project-section" aria-labelledby="project-flow">
+      <h2 id="project-flow">Как проходит задание</h2>
+      <ol class="project-scenes">
+        <li class="project-scene">
+          <div><small>01</small><h3>Получить новое задание</h3><p>Каждый активный аккаунт обрабатывается отдельно. Поддерживаются, в частности, задания с выбором одной из двух картинок и с указанием области на изображении.</p></div>
+          <div class="project-preview"><small>Поступило задание</small><strong>Сравнение двух вариантов</strong><span>Формат распознан.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>02</small><h3>Отметить незнакомый формат</h3><p>Если тип задания ещё не поддерживается, сервис сохраняет пример и уведомляет в панели. По нему можно добавить обработку нового формата.</p></div>
+          <div class="project-preview"><small>Журнал</small><strong>Новый тип задания</strong><span>Сохранён пример для разбора.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>03</small><h3>Управлять из Telegram</h3><p>В панели можно посмотреть состояние, баланс и журнал событий, поставить аккаунт на паузу или возобновить обработку. Есть отдельный сценарий вывода средств.</p></div>
+          <div class="project-preview"><small>Панель</small><strong>Аккаунт B · на паузе</strong><span>Остальные аккаунты продолжают работать.</span></div>
+        </li>
+      </ol>
+
+    </section>
+    <section class="project-section project-demo" id="demo" aria-labelledby="project-demo-title">
+      <small>Демо · вымышленные данные</small>
+      <h2 id="project-demo-title">Посмотрите, что попадает в журнал</h2>
+      <p>Выберите событие в макете панели. Все аккаунты и данные вымышлены.</p>
+      <div class="project-demo-layout">
+        <fieldset class="project-demo-controls" hidden>
+          <legend>Выберите вариант</legend>
+          <label><input type="radio" name="project-scenario" value="0" checked> Обычное задание</label>
+          <label><input type="radio" name="project-scenario" value="1"> Новый формат</label>
+          <label><input type="radio" name="project-scenario" value="2"> Пауза</label>
+        </fieldset>
+        <div class="project-preview project-demo-result" aria-live="polite" aria-atomic="true"><strong>Аккаунт A · обработано</strong><span>Задание известного формата обработано. В журнале появился результат.</span></div>
+      </div>
+      <template><strong>Аккаунт A · обработано</strong><span>Задание известного формата обработано. В журнале появился результат.</span></template>
+      <template><strong>Нужно разобрать формат</strong><span>Пример сохранён, оператор видит уведомление в панели.</span></template>
+      <template><strong>Аккаунт B · остановлен</strong><span>Панель подтверждает паузу для выбранного аккаунта.</span></template>
+    </section>
+    <section class="wb-scope project-scope" aria-labelledby="project-scope-title">
+      <h2 id="project-scope-title">Что реализовано</h2>
+      <div class="wb-scope-layout project-scope-single">
+        <div class="wb-scope-built"><h3>Что готово</h3><p>Раздельная обработка аккаунтов, известные типы заданий, журнал, уведомления, баланс и управление из Telegram.</p></div>
+
+      </div>
+    </section>
+    <aside class="spec">
+      <div><small>Технологии и интеграции</small><p>Python · Telethon · aiohttp · SQLite · systemd</p></div>
+      <div><small>О проекте</small><p>Кейс описывает возможности реализованного сервиса. На странице показаны вымышленные данные.</p></div>
+    </aside>
+    <a class="project-link" href="assistant.html">Кейс Telegram-ассистента ↗</a>
+  </main>
+  <footer>
+    <small>Дмитрий Кирьянов / Екатеринбург</small>
+    <h2>Обсудим проект?</h2>
+    <p>Расскажите, какую задачу хотите решить.</p>
+    <a class="btn" href="https://t.me/d_kiryan">Написать в Telegram ↗</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СахарОК • Дмитрий Кирьянов</title>
+  <meta name="description" content="Дневник и помощник Тео: записать события в чате, разобрать наблюдения и подготовить историю к визиту к врачу">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="project-case.css">
+  <script src="project-case.js" defer></script>
+</head>
+<body class="project-case lavender">
+  <header>
+    <a class="logo" data-home="" href="index.html">✳ d_kiryan</a>
+    <a data-home="#works" href="index.html#works">Кейсы</a>
+    <a data-home="#try" href="index.html#try">Инструменты</a>
+    <a class="btn" href="https://t.me/d_kiryan">Telegram ↗</a>
+  </header>
+  <main class="detail">
+    <a data-home="#works" href="index.html#works">← Все проекты</a>
+    <section class="project-intro" aria-labelledby="project-title">
+      <small>Личный проект · Дневник и ИИ</small>
+      <h1 id="project-title">СахарОК</h1>
+      <div class="project-hero">
+        <div><h2>Дневник с памятью о том, что произошло между визитами</h2><p>Я начал делать СахарОК для себя. Хочу, чтобы еду и замеры было так же легко записать, как отправить сообщение. Тео будет собирать из записей наблюдения, показывать, на чём они основаны, и помогать взять эту историю на приём.</p><a class="project-link" href="#demo">Посмотреть пример ↓</a></div>
+        <div class="project-cover project-cover-teo">
+          <img src="teo-night.png" width="1254" height="1254" alt="Тео в кресле под лампой">
+          <div>
+            <small>Дневник · вымышленный пример</small>
+            <strong>Что повторялось после обеда?</strong>
+            <ul><li>Фото, текст или диктовка</li><li>Наблюдение со ссылками на записи</li><li>Вопрос к следующему визиту</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="project-section" aria-labelledby="project-task">
+      <h2 id="project-task">Что изменилось</h2>
+      <div class="project-before"><div><small>Исходная задача</small><p>До визита проходят недели. Сами замеры можно найти, но трудно восстановить, что было рядом с ними, где возникал похожий эпизод и какие вопросы уже обсуждали.</p></div><div><small>Решение</small><p>Дневник связывает еду, замеры и события по времени. Тео будет вести историю наблюдений, уточнений и вопросов к врачу. В публичной версии приложение фиксирует введённый инсулин со слов человека, без расчёта доз и советов по терапии.</p></div></div>
+    </section>
+    <section class="project-section" aria-labelledby="project-flow">
+      <h2 id="project-flow">Как Тео будет помогать изо дня в день</h2>
+      <ol class="project-scenes">
+        <li class="project-scene">
+          <div><small>01</small><h3>Записать еду прямо из чата</h3><p>Можно будет отправить фото, написать или продиктовать, что ел. Тео соберёт черновик с оценкой углеводов диапазоном, уточнит пропущенное и сохранит запись после подтверждения. Обычные формы дневника тоже доступны.</p></div>
+          <div class="project-preview"><small>Пример черновика</small><strong>«На обед была рисовая лапша»</strong><span>Тео уточняет размер порции перед сохранением.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>02</small><h3>Разобраться, что повторяется</h3><p>В чате можно будет спросить, что происходило после обедов за неделю. Тео сопоставит записи по продуктам и покажет, какие эпизоды учёл, где рядом отмечены прогулка или перекус и где данных пока мало.</p></div>
+          <div class="project-preview"><small>Наблюдение · «Почему?»</small><strong>Два обеда можно сопоставить</strong><span>В третьей записи есть блюдо, но после еды нет замера.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>03</small><h3>Собрать вопросы к визиту</h3><p>Наблюдение или вопрос из чата можно будет добавить в раздел «К визиту». В отчёте сначала появится список для обсуждения, затем сводка за период и связанные записи.</p></div>
+          <div class="project-preview"><small>К визиту</small><strong>«Что могло отличаться в эти два дня?»</strong><span>К вопросу приложены записи обедов и замеров.</span></div>
+        </li>
+        <li class="project-scene">
+          <div><small>04</small><h3>Вернуться к вопросу после приёма</h3><p>Тео будет помнить, какие вопросы уже обсуждали. Если человек отметит изменение, согласованное с врачом, дневник сможет сравнить записи до и после и показать, где для вывода ещё рано.</p></div>
+          <div class="project-preview"><small>История наблюдения</small><strong>Что изменилось после визита?</strong><span>В сравнении видны периоды и пропуски в записях.</span></div>
+        </li>
+      </ol>
+
+    </section>
+    <section class="project-section project-demo" id="demo" aria-labelledby="project-demo-title">
+      <small>Демо · вымышленные данные</small>
+      <h2 id="project-demo-title">От сообщения до вопроса врачу</h2>
+      <p>Один вымышленный эпизод в трёх шагах. Макет показывает будущий сценарий Тео.</p>
+      <div class="project-demo-layout">
+        <fieldset class="project-demo-controls" hidden>
+          <legend>Выберите вариант</legend>
+          <label><input type="radio" name="project-scenario" value="0" checked> Черновик в чате</label>
+          <label><input type="radio" name="project-scenario" value="1"> Почему Тео так решил?</label>
+          <label><input type="radio" name="project-scenario" value="2"> К визиту</label>
+        </fieldset>
+        <div class="project-preview project-demo-result" aria-live="polite" aria-atomic="true"><strong>«На обед была рисовая лапша»</strong><span>Тео подготовил черновик и уточняет порцию. Запись появится в дневнике после подтверждения.</span></div>
+      </div>
+      <template><strong>«На обед была рисовая лапша»</strong><span>Тео подготовил черновик и уточняет порцию. Запись появится в дневнике после подтверждения.</span></template>
+      <template><strong>В двух записях есть замеры после обеда</strong><span>После одного обеда отмечена прогулка. Третий обед остался вне сравнения, потому что замера после него нет.</span></template>
+      <template><strong>«Что могло отличаться в эти два дня?»</strong><span>Тео собирает вопрос и ссылки на оба обеда и замеры. Их можно будет добавить в отчёт к визиту.</span></template>
+    </section>
+    <section class="wb-scope project-scope" aria-labelledby="project-scope-title">
+      <h2 id="project-scope-title">Что работает и куда развиваемся</h2>
+      <div class="wb-scope-layout">
+        <div class="wb-scope-built">
+          <h3>Что готово</h3>
+          <ul class="wb-scope-list">
+            <li><strong>Личный дневник</strong><span>Замеры, еда, фактически введённый инсулин, события дня и комментарии. Записи можно внести задним числом и исправить.</span></li>
+            <li><strong>История под рукой</strong><span>Напоминания о замерах, синхронизация, установка на iPhone и экспорт в Excel.</span></li>
+          </ul>
+        </div>
+        <div class="wb-scope-next">
+          <div class="wb-scope-progress"><h3>В процессе</h3><p>Проверяю публичную сборку, разбор отдельных приёмов и оценку еды по фото и тексту. Следующий шаг — чат с черновиками, объяснениями наблюдений и списком «К визиту».</p></div>
+          <div class="wb-scope-plans"><h3>В планах</h3><p>Закрытая бета, импорт данных датчика и помпы, сводки за неделю и PDF к визиту с графиками. Хочу добавить личную базу блюд, чтобы знакомую еду можно было записать быстрее.</p></div>
+        </div>
+      </div>
+    </section>
+    <aside class="spec">
+      <div><small>Технологии и интеграции</small><p>React · TypeScript · Vite · PWA · Dexie · Supabase</p></div>
+      <div><small>О проекте</small><p>Личный проект в развитии. Фокус публичной сборки — дневник, наблюдения по записям и подготовка к визиту.</p></div>
+    </aside>
+    <a class="project-link" href="assistant.html">Кейс Telegram-ассистента ↗</a>
+  </main>
+  <footer>
+    <small>Дмитрий Кирьянов / Екатеринбург</small>
+    <h2>Обсудим проект?</h2>
+    <p>Расскажите, какую задачу хотите решить.</p>
+    <a class="btn" href="https://t.me/d_kiryan">Написать в Telegram ↗</a>
+  </footer>
+</body>
+</html>
